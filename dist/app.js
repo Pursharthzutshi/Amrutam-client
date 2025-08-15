@@ -1,0 +1,26 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = __importDefault(require("express"));
+const cors_1 = __importDefault(require("cors"));
+const helmet_1 = __importDefault(require("helmet"));
+const morgan_1 = __importDefault(require("morgan"));
+const rateLimit_1 = require("./middleware/rateLimit");
+const auth_routes_1 = __importDefault(require("./routes/auth.routes"));
+const doctor_routes_1 = __importDefault(require("./routes/doctor.routes"));
+const appointment_routes_1 = __importDefault(require("./routes/appointment.routes"));
+const error_1 = require("./middleware/error");
+const app = (0, express_1.default)();
+app.use((0, helmet_1.default)());
+app.use((0, cors_1.default)());
+app.use(express_1.default.json());
+app.use((0, morgan_1.default)('dev'));
+app.get('/health', (_req, res) => res.json({ ok: true }));
+app.use('/api', rateLimit_1.apiLimiter);
+app.use('/api/auth', auth_routes_1.default);
+app.use('/api/doctors', doctor_routes_1.default);
+app.use('/api/appointments', appointment_routes_1.default);
+app.use(error_1.errorHandler);
+exports.default = app;

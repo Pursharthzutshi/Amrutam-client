@@ -1,0 +1,13 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const auth_1 = require("../middleware/auth");
+const appointment_controller_1 = require("../controllers/appointment.controller");
+const r = (0, express_1.Router)();
+r.post('/hold', auth_1.requireAuth, appointment_controller_1.hold);
+r.post('/otp/send', auth_1.requireAuth, appointment_controller_1.sendOTPHandler);
+r.post('/confirm', auth_1.requireAuth, appointment_controller_1.confirm);
+r.post('/:id/cancel', auth_1.requireAuth, appointment_controller_1.cancel);
+r.post('/:id/reschedule', auth_1.requireAuth, appointment_controller_1.reschedule);
+r.get('/', auth_1.requireAuth, appointment_controller_1.list);
+exports.default = r;

@@ -1,0 +1,11 @@
+import { Router } from 'express';
+import { requireAuth } from '../middleware/auth';
+import { hold, sendOTPHandler, confirm, cancel, reschedule, list } from '../controllers/appointment.controller';
+const r = Router();
+r.post('/hold', requireAuth, hold);
+r.post('/otp/send', requireAuth, sendOTPHandler);
+r.post('/confirm', requireAuth, confirm);
+r.post('/:id/cancel', requireAuth, cancel);
+r.post('/:id/reschedule', requireAuth, reschedule);
+r.get('/', requireAuth, list);
+export default r;
